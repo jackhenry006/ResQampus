@@ -1,0 +1,598 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   LIGHT MODE TOKENS (Warm Cream & Amber Palette)
+   ============================================================================ */
+:root,
+[data-theme="light"] {
+  /* Core Backgrounds & Surfaces */
+  --bg-primary: #FFF3E2;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFCF7;
+  --bg-subtle: #FFF9F0;
+  --bg-header: rgba(255, 252, 247, 0.95);
+  --bg-hover: #FFF9F0;
+  --bg-active-tab: #FFFFFF;
+  --bg-input: #FFFCF7;
+
+  /* Accents */
+  --accent: #FBAB57;
+  --accent-hover: #F39B3E;
+  --accent-secondary: #FEC674;
+  --accent-soft: rgba(251, 171, 87, 0.22);
+  --text-on-accent: #222222;
+  --text-accent-strong: #8C5A08;
+
+  /* Typography */
+  --text-primary: #222222;
+  --text-secondary: #555555;
+  --text-muted: #777777;
+
+  /* Borders & Dividers */
+  --border-color: #EFE3D0;
+  --border-subtle: #F5EBDC;
+
+  /* Semantic Status */
+  --status-success: #72A88B;
+  --status-success-text: #2E5E45;
+  --status-success-bg: rgba(114, 168, 139, 0.16);
+  --status-warning: #E6A23C;
+  --status-warning-text: #8C5A08;
+  --status-warning-bg: rgba(230, 162, 60, 0.18);
+  --status-danger: #D9534F;
+  --status-danger-text: #A8322E;
+  --status-danger-bg: rgba(217, 83, 79, 0.14);
+  --text-on-status: #FFFFFF;
+
+  /* Ripple & Tracker Surfaces */
+  --ripple-bg: #FFF9EC;
+  --ripple-border: rgba(230, 162, 60, 0.5);
+  --tracker-upcoming-bg: #FAFAFA;
+  --tracker-upcoming-border: #E8E2D9;
+  --tracker-upcoming-dot: #E5E0D8;
+
+  /* Sidebar, Toast & Incident Panels */
+  --bg-sidebar: #222222;
+  --text-sidebar: #FFFFFF;
+  --text-sidebar-muted: rgba(255, 255, 255, 0.68);
+  --border-sidebar: rgba(255, 255, 255, 0.12);
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --bg-sidebar-input: #2E2E2E;
+  --bg-toast: #222222;
+  --text-toast: #FFFFFF;
+  --bg-incident-panel: #222222;
+  --text-incident-panel: #FFFFFF;
+
+  /* Charts & Shadows */
+  --chart-grid: #F0E6D6;
+  --chart-tick: #555555;
+  --chart-tooltip-bg: #FFFFFF;
+  --chart-tooltip-border: #EFE3D0;
+  --chart-tooltip-text: #222222;
+  --shadow-card: 0 1px 2px rgba(34, 34, 34, 0.04);
+  --shadow-overlay: 0 20px 45px rgba(34, 34, 34, 0.16);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.card {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-radius: 16px;
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-active-tab);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+/* Light Mode workspace rules (strictly scoped away from .dark) */
+:root:not(.dark) .triage-theme {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+:root:not(.dark) .triage-theme header {
+  background-color: var(--bg-header);
+  border-color: var(--border-color);
+  backdrop-filter: blur(8px);
+}
+
+:root:not(.dark) .triage-theme header select {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+:root:not(.dark) .triage-theme header select option {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+:root:not(.dark) .triage-theme .card,
+:root:not(.dark) .triage-theme .bg-white:not(input):not(select):not(textarea) {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+:root:not(.dark) .triage-theme .shadow-lg {
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-overlay);
+}
+
+:root:not(.dark) .triage-theme .bg-neutral-50,
+:root:not(.dark) .triage-theme .bg-neutral-100,
+:root:not(.dark) .triage-theme .bg-slate-50,
+:root:not(.dark) .triage-theme .bg-slate-100 {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+:root:not(.dark) .triage-theme .bg-slate-200 {
+  background-color: var(--tracker-upcoming-dot);
+  color: var(--text-secondary);
+}
+
+:root:not(.dark) .triage-theme .bg-white\/60 {
+  background-color: var(--tracker-upcoming-bg);
+  border-color: var(--tracker-upcoming-border);
+}
+
+:root:not(.dark) .triage-theme .hover\:bg-slate-50:hover,
+:root:not(.dark) .triage-theme .hover\:bg-slate-100:hover,
+:root:not(.dark) .triage-theme .hover\:bg-neutral-100:hover {
+  background-color: var(--bg-hover);
+}
+
+:root:not(.dark) .triage-theme input:not([type="checkbox"]):not([type="radio"]),
+:root:not(.dark) .triage-theme select,
+:root:not(.dark) .triage-theme textarea {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+:root:not(.dark) .triage-theme input::placeholder,
+:root:not(.dark) .triage-theme textarea::placeholder {
+  color: var(--text-muted);
+}
+
+:root:not(.dark) .triage-theme input:not([type="checkbox"]):not([type="radio"]):focus,
+:root:not(.dark) .triage-theme select:focus,
+:root:not(.dark) .triage-theme textarea:focus {
+  border-color: var(--accent);
+  --tw-ring-color: var(--accent-soft);
+}
+
+:root:not(.dark) .triage-theme .btn-primary,
+:root:not(.dark) .triage-theme .bg-indigo-600,
+:root:not(.dark) .triage-theme .bg-slate-900,
+:root:not(.dark) .triage-theme .bg-purple-600 {
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+:root:not(.dark) .triage-theme .btn-primary:hover:not(:disabled),
+:root:not(.dark) .triage-theme .bg-indigo-600:hover:not(:disabled),
+:root:not(.dark) .triage-theme .bg-slate-900:hover:not(:disabled),
+:root:not(.dark) .triage-theme .bg-purple-600:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+:root:not(.dark) .triage-theme .hero {
+  background-color: var(--bg-toast);
+  color: var(--text-toast);
+  border-color: var(--border-sidebar);
+}
+
+:root:not(.dark) .triage-theme .bg-indigo-50,
+:root:not(.dark) .triage-theme .bg-indigo-50\/40,
+:root:not(.dark) .triage-theme .bg-indigo-50\/50,
+:root:not(.dark) .triage-theme .bg-indigo-50\/60 {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-secondary);
+}
+
+:root:not(.dark) .triage-theme .text-black,
+:root:not(.dark) .triage-theme .text-slate-900,
+:root:not(.dark) .triage-theme .text-slate-800 {
+  color: var(--text-primary);
+}
+
+:root:not(.dark) .triage-theme .text-neutral-700,
+:root:not(.dark) .triage-theme .text-neutral-600,
+:root:not(.dark) .triage-theme .text-slate-700,
+:root:not(.dark) .triage-theme .text-slate-600 {
+  color: var(--text-secondary);
+}
+
+:root:not(.dark) .triage-theme .text-neutral-500,
+:root:not(.dark) .triage-theme .text-slate-500,
+:root:not(.dark) .triage-theme .text-slate-400 {
+  color: var(--text-muted);
+}
+
+:root:not(.dark) .triage-theme .text-indigo-700,
+:root:not(.dark) .triage-theme .text-indigo-600,
+:root:not(.dark) .triage-theme .text-purple-700 {
+  color: var(--text-accent-strong);
+}
+
+:root:not(.dark) .triage-theme .border-black\/15,
+:root:not(.dark) .triage-theme .border-black\/20,
+:root:not(.dark) .triage-theme .border-black\/10,
+:root:not(.dark) .triage-theme .border-slate-200,
+:root:not(.dark) .triage-theme .border-slate-300,
+:root:not(.dark) .triage-theme .border-neutral-400,
+:root:not(.dark) .triage-theme .border-indigo-500,
+:root:not(.dark) .triage-theme .border-indigo-300,
+:root:not(.dark) .triage-theme .border-indigo-200,
+:root:not(.dark) .triage-theme .border-indigo-100 {
+  border-color: var(--border-color);
+}
+
+:root:not(.dark) .triage-theme .divide-slate-100 > :not(:last-child),
+:root:not(.dark) .triage-theme .divide-black\/10 > :not(:last-child) {
+  border-color: var(--border-subtle);
+}
+
+/* Light Mode semantic status & ripple/tracker surfaces */
+:root:not(.dark) .triage-theme .bg-emerald-50,
+:root:not(.dark) .triage-theme .bg-emerald-100,
+:root:not(.dark) .triage-theme .bg-emerald-50\/50 {
+  background-color: var(--status-success-bg);
+  border-color: var(--status-success);
+  color: var(--status-success-text);
+}
+
+:root:not(.dark) .triage-theme .bg-emerald-600 {
+  background-color: var(--status-success);
+  color: var(--text-on-status);
+}
+
+:root:not(.dark) .triage-theme .text-emerald-800,
+:root:not(.dark) .triage-theme .text-emerald-700 {
+  color: var(--status-success-text);
+}
+
+:root:not(.dark) .triage-theme .bg-amber-50 {
+  background-color: var(--ripple-bg);
+  border-color: var(--ripple-border);
+  color: var(--status-warning-text);
+}
+
+:root:not(.dark) .triage-theme .bg-amber-100,
+:root:not(.dark) .triage-theme .bg-orange-100 {
+  background-color: var(--status-warning-bg);
+  border-color: var(--status-warning);
+  color: var(--status-warning-text);
+}
+
+:root:not(.dark) .triage-theme .text-amber-950,
+:root:not(.dark) .triage-theme .text-amber-900,
+:root:not(.dark) .triage-theme .text-amber-800,
+:root:not(.dark) .triage-theme .text-amber-700,
+:root:not(.dark) .triage-theme .text-amber-600 {
+  color: var(--status-warning-text);
+}
+
+:root:not(.dark) .triage-theme .bg-red-50,
+:root:not(.dark) .triage-theme .bg-red-100,
+:root:not(.dark) .triage-theme .bg-rose-100 {
+  background-color: var(--status-danger-bg);
+  border-color: var(--status-danger);
+  color: var(--status-danger-text);
+}
+
+:root:not(.dark) .triage-theme .bg-red-600,
+:root:not(.dark) .triage-theme .bg-rose-600 {
+  background-color: var(--status-danger);
+  color: var(--text-on-status);
+}
+
+:root:not(.dark) .triage-theme .text-red-800,
+:root:not(.dark) .triage-theme .text-red-700,
+:root:not(.dark) .triage-theme .text-red-600,
+:root:not(.dark) .triage-theme .text-rose-800,
+:root:not(.dark) .triage-theme .text-rose-700 {
+  color: var(--status-danger-text);
+}
+
+:root:not(.dark) .triage-theme .bg-sky-50,
+:root:not(.dark) .triage-theme .bg-sky-100 {
+  background-color: var(--bg-incident-panel);
+  border-color: var(--bg-incident-panel);
+  color: var(--text-incident-panel);
+}
+
+:root:not(.dark) .triage-theme .bg-sky-50 .text-sky-800,
+:root:not(.dark) .triage-theme .bg-sky-100 .text-sky-800 {
+  color: var(--accent-secondary);
+}
+
+/* ============================================================================
+   DARK MODE (#222222 background, #FFFFFF text, #FC4A0A primary accent) — UNCHANGED
+   ============================================================================ */
+
+html.dark {
+  --color-primary: #FC4A0A;
+  --color-dark: #222222;
+  --color-white: #FFFFFF;
+  --color-bg: #222222;
+  --color-surface: #2B2B2B;
+  color-scheme: dark;
+}
+
+html.dark body {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+html.dark .hero {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+html.dark .card-light {
+  background: var(--color-white);
+  color: var(--color-dark);
+}
+
+html.dark .triage-theme {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+html.dark .triage-theme header {
+  background-color: #1A1A1A;
+  border-color: #3D3D3D;
+}
+
+html.dark .triage-theme header select option {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
+html.dark .triage-theme .card,
+html.dark .triage-theme .bg-white:not(.card-light):not(input):not(select):not(textarea) {
+  background-color: #2B2B2B;
+  color: var(--color-white);
+  border-color: #3F3F3F;
+}
+
+html.dark .triage-theme .bg-neutral-50,
+html.dark .triage-theme .bg-neutral-100,
+html.dark .triage-theme .bg-slate-50,
+html.dark .triage-theme .bg-slate-100,
+html.dark .triage-theme .bg-slate-200,
+html.dark .triage-theme .bg-indigo-50,
+html.dark .triage-theme .bg-indigo-50\/40,
+html.dark .triage-theme .bg-indigo-50\/50,
+html.dark .triage-theme .bg-indigo-50\/60 {
+  background-color: #333333;
+  color: var(--color-white);
+  border-color: #484848;
+}
+
+html.dark .triage-theme .btn-primary,
+html.dark .triage-theme .bg-indigo-600,
+html.dark .triage-theme .bg-slate-900,
+html.dark .triage-theme .bg-purple-600 {
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+}
+
+html.dark .triage-theme .btn-primary:hover:not(:disabled),
+html.dark .triage-theme .bg-indigo-600:hover:not(:disabled),
+html.dark .triage-theme .bg-slate-900:hover:not(:disabled),
+html.dark .triage-theme .bg-purple-600:hover:not(:disabled) {
+  background-color: #ff642b;
+  color: var(--color-dark);
+}
+
+html.dark .triage-theme .btn-secondary {
+  background-color: #2B2B2B;
+  color: var(--color-white);
+  border-color: #525252;
+}
+
+html.dark .triage-theme .btn-secondary:hover:not(:disabled) {
+  background-color: #383838;
+  border-color: var(--color-primary);
+}
+
+/* Primary-accent indicators & simulated date banner */
+html.dark .triage-theme .hero {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+html.dark .triage-theme .bg-black:not(.hero) {
+  background-color: var(--color-primary);
+}
+
+/* Dark inputs, selects, textareas */
+html.dark .triage-theme input:not([type="checkbox"]):not([type="radio"]),
+html.dark .triage-theme select,
+html.dark .triage-theme textarea {
+  background-color: #1A1A1A;
+  color: var(--color-white);
+  border-color: #4A4A4A;
+}
+
+html.dark .triage-theme input::placeholder,
+html.dark .triage-theme textarea::placeholder {
+  color: #9A9A9A;
+}
+
+html.dark .triage-theme input:not([type="checkbox"]):not([type="radio"]):focus,
+html.dark .triage-theme select:focus,
+html.dark .triage-theme textarea:focus {
+  border-color: var(--color-primary);
+  --tw-ring-color: rgba(252, 74, 10, 0.25);
+}
+
+html.dark .triage-theme header select {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+/* Text & border hierarchy inside dark mode */
+html.dark .triage-theme .text-black,
+html.dark .triage-theme .text-slate-900,
+html.dark .triage-theme .text-slate-800 {
+  color: var(--color-white);
+}
+
+html.dark .triage-theme .text-neutral-700,
+html.dark .triage-theme .text-neutral-600,
+html.dark .triage-theme .text-slate-700,
+html.dark .triage-theme .text-slate-600 {
+  color: #D4D4D4;
+}
+
+html.dark .triage-theme .text-neutral-500,
+html.dark .triage-theme .text-slate-500,
+html.dark .triage-theme .text-slate-400 {
+  color: #A3A3A3;
+}
+
+html.dark .triage-theme .text-indigo-700,
+html.dark .triage-theme .text-indigo-600,
+html.dark .triage-theme .text-purple-700 {
+  color: var(--color-primary);
+}
+
+html.dark .triage-theme .border-black\/15,
+html.dark .triage-theme .border-black\/20,
+html.dark .triage-theme .border-black\/10,
+html.dark .triage-theme .border-slate-200,
+html.dark .triage-theme .border-slate-300,
+html.dark .triage-theme .border-neutral-400,
+html.dark .triage-theme .border-indigo-500,
+html.dark .triage-theme .border-indigo-300,
+html.dark .triage-theme .border-indigo-200,
+html.dark .triage-theme .border-indigo-100 {
+  border-color: #424242;
+}
+
+html.dark .triage-theme .divide-slate-100 > :not(:last-child),
+html.dark .triage-theme .divide-black\/10 > :not(:last-child) {
+  border-color: #3D3D3D;
+}
+
+html.dark .triage-theme .hover\:bg-slate-50:hover,
+html.dark .triage-theme .hover\:bg-slate-100:hover,
+html.dark .triage-theme .hover\:bg-neutral-100:hover {
+  background-color: #383838 !important;
+}
+
+html.dark .triage-theme code {
+  background-color: #1A1A1A;
+  color: #FC4A0A;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.375rem;
+}
+
+/* Ensure .btn-primary and .card-light preserve high-contrast dark text in dark mode */
+html.dark .triage-theme .btn-primary,
+html.dark .triage-theme .bg-indigo-600,
+html.dark .triage-theme .bg-slate-900,
+html.dark .triage-theme .bg-purple-600 {
+  color: var(--color-dark) !important;
+}
+
+/* Calibrated dark-mode semantic alerts & status/urgency badges */
+html.dark .triage-theme .bg-red-50,
+html.dark .triage-theme .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+html.dark .triage-theme .text-red-800,
+html.dark .triage-theme .text-red-700,
+html.dark .triage-theme .text-red-600 {
+  color: #FCA5A5;
+}
+
+html.dark .triage-theme .bg-amber-50,
+html.dark .triage-theme .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+html.dark .triage-theme .text-amber-950,
+html.dark .triage-theme .text-amber-900,
+html.dark .triage-theme .text-amber-800,
+html.dark .triage-theme .text-amber-700,
+html.dark .triage-theme .text-amber-600 {
+  color: #FDE68A;
+}
+
+html.dark .triage-theme .bg-orange-100 {
+  background-color: rgba(252, 74, 10, 0.22);
+  border-color: rgba(252, 74, 10, 0.55);
+  color: #FDBA74;
+}
+
+html.dark .triage-theme .bg-emerald-50,
+html.dark .triage-theme .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+html.dark .triage-theme .text-emerald-800,
+html.dark .triage-theme .text-emerald-700 {
+  color: #6EE7B7;
+}
+
+html.dark .triage-theme .bg-sky-100 {
+  background-color: rgba(14, 165, 233, 0.18);
+  border-color: rgba(14, 165, 233, 0.45);
+  color: #7DD3FC;
+}
+
+html.dark .triage-theme .bg-indigo-100 {
+  background-color: rgba(252, 74, 10, 0.2);
+  border-color: rgba(252, 74, 10, 0.45);
+  color: #FED7AA;
+}
+
+html.dark .triage-theme .bg-purple-50,
+html.dark .triage-theme .bg-purple-100 {
+  background-color: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.45);
+  color: #D8B4FE;
+}
