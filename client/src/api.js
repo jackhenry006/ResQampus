@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = String(import.meta.env.VITE_API_URL || '').trim();
 
 let inMemoryToken = '';
 let unauthorizedHandler = null;
@@ -36,7 +36,11 @@ export function setUnauthorizedHandler(handler) {
  */
 export async function callApi(action, data = {}, tokenOverride = undefined) {
   if (!API_URL) {
-    throw new ApiError('VITE_API_URL is not configured. Copy client/.env.example to client/.env.');
+    throw new ApiError(
+      import.meta.env.PROD
+        ? 'VITE_API_URL is not configured. Add VITE_API_URL in Vercel Project Settings -> Environment Variables and trigger a Redeploy.'
+        : 'VITE_API_URL is not configured. Copy client/.env.example to client/.env and restart Vite.'
+    );
   }
 
   const token = tokenOverride !== undefined ? tokenOverride : inMemoryToken;
