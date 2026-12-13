@@ -91,17 +91,19 @@ export default function StaffLoginPage({ onBackToStudent }) {
         </button>
       </form>
 
-      <div className="mt-5 rounded-xl border border-black/15 bg-neutral-100 px-4 py-3 text-xs text-black space-y-1">
-        <div className="font-bold">Demo Login Credentials</div>
-        <div>
-          <span className="font-semibold">Staff:</span>{' '}
-          <code>staff@gmail.com</code> / <code>staff123</code>
+      {import.meta.env.DEV && (
+        <div className="mt-5 rounded-xl border border-black/15 bg-neutral-100 px-4 py-3 text-xs text-black space-y-1">
+          <div className="font-bold">Demo Login Credentials (Dev Only)</div>
+          <div>
+            <span className="font-semibold">Staff:</span>{' '}
+            <code>staff@gmail.com</code> / <code>staff123</code>
+          </div>
+          <div>
+            <span className="font-semibold">Admin Console:</span>{' '}
+            <code>admin@gmail.com</code> / <code>admin123</code>
+          </div>
         </div>
-        <div>
-          <span className="font-semibold">Admin Console:</span>{' '}
-          <code>admin@gmail.com</code> / <code>admin123</code>
-        </div>
-      </div>
+      )}
 
       {onBackToStudent && (
         <button
